@@ -44,6 +44,29 @@ refactor: extract header validation into its own module
 chore: add GitHub Actions CI
 ```
 
+## Releases
+
+Releases are explicit and driven by tags — pushing to `main` never publishes
+anything, it only runs the CI.
+
+```sh
+# 1. Bump the version in `Cargo.toml`, then commit the bump
+git commit -am "chore: release v0.1.0"
+
+# 2. Tag that commit and push the tag: this triggers the release workflow
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+- The `Release` workflow builds the binary for macOS (arm64 + Intel), static
+  musl Linux and Windows, then attaches the tarballs and sha256 checksums to
+  a GitHub Release. `releases/latest` always points at the newest tag.
+- Keep the `Cargo.toml` version and the tag in sync: the tag must point at
+  the commit that carries the bump, so `rully --version` matches the release.
+- A botched release can be deleted and re-tagged. A published crates.io
+  version cannot — publishing there is deliberately deferred until the V1:
+  `cargo login <token>` once, then `cargo publish` right after the tag.
+
 ## Development Rules
 
 * Prefer simple, idiomatic Rust.

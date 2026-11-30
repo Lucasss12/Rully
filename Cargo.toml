@@ -1,8 +1,10 @@
 [package]
 name = "rully"
+description = "Terminal-first HTTP client: an interactive TUI over collections stored as plain .http files, reviewable in Git"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
+repository = "https://github.com/Lucasss12/Rully"
 
 [lib]
 name = "rully_core"

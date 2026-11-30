@@ -59,3 +59,61 @@ jobs:
         with:
           draft: false
           files: dist/*
+
+  # Keeps the tap serving the newest release: the formula is regenerated
+  # whole (version + checksums of the freshly built tarballs) and pushed to
+  # the `homebrew-tap` repo. Pushing outside this repo needs a fine-grained
+  # personal token with write access to the tap, stored as `TAP_TOKEN`.
+  update-tap:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Update the Homebrew tap
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+        run: |
+          set -eu
+
+          version="${GITHUB_REF_NAME#v}"
+          cd dist
+          sha256sum * > checksums.txt
+          aarch64="$(grep aarch64-apple-darwin checksums.txt | cut -d' ' -f1)"
+          x86_64_mac="$(grep x86_64-apple-darwin checksums.txt | cut -d' ' -f1)"
+          musl="$(grep x86_64-unknown-linux-musl checksums.txt | cut -d' ' -f1)"
+          cd ..
+
+          git clone -q "https://rully:${TAP_TOKEN}@github.com/Lucasss12/homebrew-tap.git" tap
+          mkdir -p tap/Formula
+          cat > tap/Formula/rully.rb <<EOF
+          class Rully < Formula
+            desc "Terminal-first HTTP client with a TUI over Git-friendly .http collections"
+            homepage "https://github.com/Lucasss12/Rully"
+            version "${version}"
+
+            on_macos do
+              if Hardware::CPU.arm?
+                url "https://github.com/Lucasss12/Rully/releases/download/v${version}/rully-v${version}-aarch64-apple-darwin.tar.gz"
+                sha256 "${aarch64}"
+              else
+                url "https://github.com/Lucasss12/Rully/releases/download/v${version}/rully-v${version}-x86_64-apple-darwin.tar.gz"
+                sha256 "${x86_64_mac}"
+              end
+            end
+
+            on_linux do
+              url "https://github.com/Lucasss12/Rully/releases/download/v${version}/rully-v${version}-x86_64-unknown-linux-musl.tar.gz"
+              sha256 "${musl}"
+            end
+
+            def install
+              bin.install "rully"
+            end
+          end
+          EOF
+          cd tap
+          git add Formula/rully.rb
+          git diff --cached --quiet || (git commit -q -m "rully ${version}" && git push -q)

@@ -217,6 +217,29 @@ renders the result. Environments will need this to matter.
 - [x] Create, rename and delete environments from the TUI
 - [x] Edit environment variables from the TUI
 
+## Pre-distribution
+
+**Goal:** everything the V1 needs before the release pipeline runs.
+Phase 12 below is session C.
+
+### Session A - Repo hygiene
+
+- [ ] Choose a license (MIT or Apache-2.0) and add the `LICENSE` file
+- [ ] Write the README: pitch, installation, quick start
+- [ ] Document the key map (it lives in `keys.rs`: `s send`, `h/l panels`,
+      `esc back`, `x cancel`, `e/b/a/c` edition…)
+- [x] Clean up the repo root: stray `test.json` removed, `.DS_Store` already ignored
+- [ ] Add `[profile.release]` to `Cargo.toml` (`lto`, `strip`,
+      `codegen-units = 1`)
+
+### Session B - Robustness audit
+
+- [ ] Narrow terminal: the layout degrades gracefully instead of breaking
+- [ ] Resize while the TUI is running
+- [ ] Combined states: `q` inside a prompt, quit while sending, `esc`
+      everywhere
+- [ ] Exotic responses: binary body, non-UTF8, duplicate headers
+
 ## Phase 12 - Distribution
 
 **Goal:** a V1 usable personally, then published.
@@ -230,12 +253,6 @@ renders the result. Environments will need this to matter.
 - [ ] Evaluate crates.io and Homebrew distribution
 
 ---
-
-## Polish
-- [ ] cancel une requete trop longue
-- [ ] sauvegarde d'une nouvelle url ne fonctionne pas / pas clair
-- [ ] refacto performance
-- [ ] refacto suppresion de la partie cli
 
 ## Later
 

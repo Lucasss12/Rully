@@ -16,3 +16,8 @@ ratatui = "0.30"
 crossterm = "0.29.0"
 tui-input = "0.15.5"
 ratatui-textarea = "0.9.3"
+
+[profile.release]
+lto = "thin"
+strip = true
+codegen-units = 1

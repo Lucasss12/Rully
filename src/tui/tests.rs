@@ -1984,7 +1984,7 @@ fn pretty_prints_a_json_response_body() {
     // The default tab is Body: the status summary and the body, no headers.
     let text = screen(&terminal);
     assert!(text.contains("200 OK"), "{text}");
-    assert!(text.contains("142 ms"), "{text}");
+    assert!(text.contains("142.00 ms"), "{text}");
     assert!(text.contains("\"name\": \"John\""), "{text}");
     assert!(!text.contains("content-type:"), "{text}");
 

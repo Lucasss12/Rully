@@ -74,7 +74,7 @@ pub(super) fn build_response_text(response: &Response) -> ResponseText {
                 view::status_style(response.status.as_u16()),
             ),
             Span::raw(format!(
-                "{} · {} ms · {}",
+                "{} · {:.2} ms · {}",
                 response.status.canonical_reason().unwrap_or(""),
                 response.duration_ms(),
                 format_size(response.size),

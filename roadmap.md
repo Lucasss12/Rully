@@ -224,13 +224,14 @@ Phase 12 below is session C.
 
 ### Session A - Repo hygiene
 
-- [ ] Choose a license (MIT or Apache-2.0) and add the `LICENSE` file
-- [ ] Write the README: pitch, installation, quick start
-- [ ] Document the key map (it lives in `keys.rs`: `s send`, `h/l panels`,
+- [x] Choose a license (MIT chosen) and add the `LICENSE` file
+- [x] Write the README: pitch, installation, quick start
+- [ ] system of changelog
+- [x] Document the key map (it lives in `keys.rs`: `s send`, `h/l panels`,
       `esc back`, `x cancel`, `e/b/a/c` edition…)
 - [x] Clean up the repo root: stray `test.json` removed, `.DS_Store` already ignored
-- [ ] Add `[profile.release]` to `Cargo.toml` (`lto`, `strip`,
-      `codegen-units = 1`)
+- [x] Add `[profile.release]` to `Cargo.toml` (`lto`, `strip`,
+      `codegen-units = 1`) — release binary 7.3 MB → 5.3 MB
 
 ### Session B - Robustness audit
 
@@ -244,13 +245,21 @@ Phase 12 below is session C.
 
 **Goal:** a V1 usable personally, then published.
 
-- [ ] Add a README
-- [ ] Document installation
-- [ ] Document the key map
-- [ ] Add automated builds
-- [ ] Publish binaries for macOS, Linux, and Windows
-- [ ] Prepare GitHub releases
-- [ ] Evaluate crates.io and Homebrew distribution
+- [x] Add a README
+- [x] Document installation
+- [x] Document the key map
+- [x] Add automated builds (CI runs fmt, clippy and tests on every push)
+- [x] Publish binaries for macOS (arm64 + Intel), static musl Linux, and
+      Windows (untested — feedback welcome)
+- [x] Prepare GitHub releases (tag-driven workflow, `releases/latest`,
+      sha256 checksums)
+- [x] Evaluate crates.io and Homebrew distribution (crates.io deferred to
+      the V1; the Homebrew tap is live)
+- [x] Publish a Homebrew tap with the formula auto-updated on release
+      (`brew install Lucasss12/tap/rully`)
+- [x] Add a `curl | sh` install script for macOS and Linux, with checksum
+      verification and PATH setup
+- [ ] Publish on crates.io (at the V1: `cargo login`, then `cargo publish`)
 
 ---
 

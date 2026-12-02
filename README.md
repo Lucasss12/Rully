@@ -1,6 +1,7 @@
 <p align="center">
   <a href="https://github.com/Lucasss12/Rully/releases/latest"><img src="https://img.shields.io/github/v/release/Lucasss12/Rully" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-keep%20a%20changelog-blue.svg" alt="Changelog"></a>
 </p>
 
 # 🦀 Rully

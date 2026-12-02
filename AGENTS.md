@@ -66,6 +66,8 @@ git push origin v0.1.0
 - A botched release can be deleted and re-tagged. A published crates.io
   version cannot — publishing there is deliberately deferred until the V1:
   `cargo login <token>` once, then `cargo publish` right after the tag.
+- Update `CHANGELOG.md` by hand before tagging: move the `Unreleased`
+  notes into a versioned section.
 
 ## Development Rules
 
